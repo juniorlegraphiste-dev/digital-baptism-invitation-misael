@@ -1,4 +1,12 @@
-﻿import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
+﻿import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+  type TouchEvent,
+} from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
@@ -77,7 +85,12 @@ function FloralBranch({ className = "" }: { className?: string }) {
 
 function DoveMark() {
   return (
-    <svg className="dove-mark" viewBox="0 0 100 74" fill="none" aria-hidden="true">
+    <svg
+      className="dove-mark"
+      viewBox="0 0 100 74"
+      fill="none"
+      aria-hidden="true"
+    >
       <path
         d="M13 54c15-3 23-12 29-27 4 11 12 18 24 21-1-10-6-19-16-27 17 4 29 12 37 27-8 0-14 2-19 8-8-3-14-3-22 0-10 4-21 4-33-2Z"
         stroke="currentColor"
@@ -200,9 +213,9 @@ function Navigation() {
   }, []);
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map(({ id }) => document.getElementById(id)).filter(
-      (section): section is HTMLElement => section !== null,
-    );
+    const sections = NAV_ITEMS.map(({ id }) =>
+      document.getElementById(id),
+    ).filter((section): section is HTMLElement => section !== null);
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -274,7 +287,11 @@ function Navigation() {
         aria-controls="mobile-navigation"
         onClick={() => setMenuOpen((open) => !open)}
       >
-        {menuOpen ? <X size={21} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
+        {menuOpen ? (
+          <X size={21} strokeWidth={1.5} />
+        ) : (
+          <Menu size={22} strokeWidth={1.5} />
+        )}
       </button>
 
       <AnimatePresence>
@@ -286,14 +303,19 @@ function Navigation() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: reduceMotion ? 0 : 0.22, ease: transitionEase }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.22,
+              ease: transitionEase,
+            }}
           >
             {NAV_ITEMS.map((item, index) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 className={activeSection === item.id ? "is-active" : ""}
-                aria-current={activeSection === item.id ? "location" : undefined}
+                aria-current={
+                  activeSection === item.id ? "location" : undefined
+                }
                 onClick={(event) => goTo(event, item.id)}
               >
                 <span className="mobile-nav-number">0{index + 1}</span>
@@ -342,39 +364,55 @@ function CountdownSection() {
       <div className="countdown-inner">
         <Reveal className="countdown-heading">
           <p className="eyebrow">LE TEMPS D'UNE GRÂCE</p>
-          <h2 id="countdown-title">Un jour à attendre, un souvenir à garder.</h2>
+          <h2 id="countdown-title">
+            Un jour à attendre, un souvenir à garder.
+          </h2>
           <p className="section-intro">
-            Le compte à rebours est lancé pour cette belle journée de foi et de joie.
+            Le compte à rebours est lancé pour cette belle journée de foi et de
+            joie.
           </p>
         </Reveal>
 
         {hasArrived ? (
           <Reveal className="countdown-message" delay={0.1}>
-            <span className="countdown-ornament" aria-hidden="true">✦</span>
+            <span className="countdown-ornament" aria-hidden="true">
+              ✦
+            </span>
             <p>Ce jour béni est arrivé.</p>
           </Reveal>
         ) : hasPassed ? (
           <Reveal className="countdown-message" delay={0.1}>
-            <span className="countdown-ornament" aria-hidden="true">✦</span>
+            <span className="countdown-ornament" aria-hidden="true">
+              ✦
+            </span>
             <p>Cette belle journée de grâce a eu lieu.</p>
-            <span className="countdown-past-note">Merci d'avoir partagé cette invitation.</span>
+            <span className="countdown-past-note">
+              Merci d'avoir partagé cette invitation.
+            </span>
           </Reveal>
         ) : (
           <Reveal className="countdown-clock" delay={0.1}>
             {countdown.map((unit, index) => (
               <div className="countdown-unit" key={unit.label}>
-                <span className="countdown-value" aria-label={`${unit.value} ${unit.label}`}>
+                <span
+                  className="countdown-value"
+                  aria-label={`${unit.value} ${unit.label}`}
+                >
                   {String(unit.value).padStart(2, "0")}
                 </span>
                 <span className="countdown-label">{unit.label}</span>
                 {index < countdown.length - 1 && (
-                  <span className="countdown-separator" aria-hidden="true">:</span>
+                  <span className="countdown-separator" aria-hidden="true">
+                    :
+                  </span>
                 )}
               </div>
             ))}
           </Reveal>
         )}
-        <p className="countdown-date">DIMANCHE 27 DÉCEMBRE 2026 <span>·</span> 11 H</p>
+        <p className="countdown-date">
+          DIMANCHE 27 DÉCEMBRE 2026 <span>·</span> 11 H
+        </p>
       </div>
     </section>
   );
@@ -382,7 +420,11 @@ function CountdownSection() {
 
 function Gallery({ onOpen }: { onOpen: (index: number) => void }) {
   return (
-    <section className="gallery-section section-pad" id="galerie" aria-labelledby="gallery-title">
+    <section
+      className="gallery-section section-pad"
+      id="galerie"
+      aria-labelledby="gallery-title"
+    >
       <div className="section-container">
         <Reveal className="gallery-heading">
           <p className="eyebrow">MISAËL-MARIE, EN IMAGES</p>
@@ -437,20 +479,25 @@ function GalleryLightbox({
     if (activeIndex === null) return;
 
     const previousOverflow = document.body.style.overflow;
-    const previousFocus = document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null;
+    const previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     document.body.style.overflow = "hidden";
     window.requestAnimationFrame(() => {
       document.querySelector<HTMLButtonElement>(".lightbox-close")?.focus();
     });
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
-      if (event.key === "ArrowRight") onChange((activeIndex + 1) % PHOTOS.length);
-      if (event.key === "ArrowLeft") onChange((activeIndex - 1 + PHOTOS.length) % PHOTOS.length);
+      if (event.key === "ArrowRight")
+        onChange((activeIndex + 1) % PHOTOS.length);
+      if (event.key === "ArrowLeft")
+        onChange((activeIndex - 1 + PHOTOS.length) % PHOTOS.length);
       if (event.key === "Tab") {
         const dialog = document.querySelector<HTMLElement>(".lightbox-content");
-        const controls = dialog?.querySelectorAll<HTMLElement>("button:not(:disabled)");
+        const controls = dialog?.querySelectorAll<HTMLElement>(
+          "button:not(:disabled)",
+        );
         if (!controls?.length) return;
         const first = controls[0];
         const last = controls[controls.length - 1];
@@ -473,18 +520,23 @@ function GalleryLightbox({
 
   useEffect(() => {
     if (activeIndex === null) return;
-    [activeIndex, (activeIndex + 1) % PHOTOS.length, (activeIndex - 1 + PHOTOS.length) % PHOTOS.length]
-      .forEach((index) => {
-        const image = new Image();
-        image.src = PHOTOS[index].src;
-      });
+    [
+      activeIndex,
+      (activeIndex + 1) % PHOTOS.length,
+      (activeIndex - 1 + PHOTOS.length) % PHOTOS.length,
+    ].forEach((index) => {
+      const image = new Image();
+      image.src = PHOTOS[index].src;
+    });
   }, [activeIndex]);
 
   const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
     if (touchStart.current === null) return;
     const distance = event.changedTouches[0].clientX - touchStart.current;
     if (Math.abs(distance) > 48 && activeIndex !== null) {
-      onChange((activeIndex + (distance < 0 ? 1 : -1) + PHOTOS.length) % PHOTOS.length);
+      onChange(
+        (activeIndex + (distance < 0 ? 1 : -1) + PHOTOS.length) % PHOTOS.length,
+      );
     }
     touchStart.current = null;
   };
@@ -516,8 +568,16 @@ function GalleryLightbox({
             onTouchEnd={handleTouchEnd}
           >
             <div className="lightbox-topline">
-              <span className="lightbox-title">Misaël-Marie <span>·</span> Souvenir {String(activeIndex + 1).padStart(2, "0")}</span>
-              <button className="lightbox-control lightbox-close" type="button" onClick={onClose} aria-label="Fermer la galerie">
+              <span className="lightbox-title">
+                Misaël-Marie <span>·</span> Souvenir{" "}
+                {String(activeIndex + 1).padStart(2, "0")}
+              </span>
+              <button
+                className="lightbox-control lightbox-close"
+                type="button"
+                onClick={onClose}
+                aria-label="Fermer la galerie"
+              >
                 <X size={21} strokeWidth={1.5} />
               </button>
             </div>
@@ -527,7 +587,9 @@ function GalleryLightbox({
                 className="lightbox-control lightbox-arrow lightbox-previous"
                 type="button"
                 aria-label="Photographie précédente"
-                onClick={() => onChange((activeIndex - 1 + PHOTOS.length) % PHOTOS.length)}
+                onClick={() =>
+                  onChange((activeIndex - 1 + PHOTOS.length) % PHOTOS.length)
+                }
               >
                 <ChevronLeft size={24} strokeWidth={1.35} />
               </button>
@@ -558,7 +620,11 @@ function GalleryLightbox({
                 aria-valuemax={PHOTOS.length}
                 aria-valuenow={activeIndex + 1}
               >
-                <span style={{ width: `${((activeIndex + 1) / PHOTOS.length) * 100}%` }} />
+                <span
+                  style={{
+                    width: `${((activeIndex + 1) / PHOTOS.length) * 100}%`,
+                  }}
+                />
               </div>
               <span>{String(PHOTOS.length).padStart(2, "0")}</span>
             </div>
@@ -574,19 +640,69 @@ function MusicSection() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(0.72);
   const [unavailable, setUnavailable] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
   useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = volume;
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = volume;
+    audio.preload = "auto";
+
+    let cancelled = false;
+
+    const tryAutoplay = async () => {
+      if (!audio.paused) return;
+
+      try {
+        await audio.play();
+        if (!cancelled) setAutoplayBlocked(false);
+      } catch {
+        if (!cancelled) setAutoplayBlocked(true);
+      }
+    };
+
+    const resumeOnInteraction = (event: Event) => {
+      const target = event.target;
+
+      // Le bouton Lecture possède déjà sa propre commande.
+      if (target instanceof Element && target.closest(".music-play-button")) {
+        return;
+      }
+
+      void tryAutoplay();
+    };
+
+    // Première tentative dès l'ouverture de la page.
+    void tryAutoplay();
+
+    // Nouvelle tentative au premier clic ou toucher de l'invité.
+    window.addEventListener("pointerdown", resumeOnInteraction);
+    window.addEventListener("keydown", resumeOnInteraction);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("pointerdown", resumeOnInteraction);
+      window.removeEventListener("keydown", resumeOnInteraction);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+    }
   }, [volume]);
 
   const togglePlayback = async () => {
     const audio = audioRef.current;
     if (!audio || unavailable) return;
+
     if (audio.paused) {
       try {
         await audio.play();
+        setAutoplayBlocked(false);
       } catch {
-        setUnavailable(true);
+        setAutoplayBlocked(true);
         setIsPlaying(false);
       }
     } else {
@@ -595,18 +711,22 @@ function MusicSection() {
   };
 
   return (
-    <section className="music-section section-pad" id="musique" aria-labelledby="music-title">
+    <section
+      className="music-section section-pad"
+      id="musique"
+      aria-labelledby="music-title"
+    >
       <audio
         className="sr-only"
         ref={audioRef}
         src="/audio/musique-bapteme.mp3"
-        preload="none"
-        aria-label="Musique du baptême"
+        preload="auto"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
         onError={() => setUnavailable(true)}
       />
+
       <div className="music-inner section-container">
         <Reveal className="music-copy">
           <p className="eyebrow">UN AIR DE DOUCEUR</p>
@@ -615,31 +735,54 @@ function MusicSection() {
             Prenez un instant, et laissez cette mélodie vous envelopper.
           </p>
         </Reveal>
-        <Reveal className={`music-player${isPlaying ? " is-playing" : ""}`} delay={0.12}>
+
+        <Reveal
+          className={`music-player${isPlaying ? " is-playing" : ""}`}
+          delay={0.12}
+        >
           <button
             className="music-play-button"
             type="button"
             onClick={togglePlayback}
             disabled={unavailable}
-            aria-label={isPlaying ? "Mettre la musique en pause" : "Écouter la musique"}
+            aria-label={
+              isPlaying ? "Mettre la musique en pause" : "Écouter la musique"
+            }
           >
-            {isPlaying ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
+            {isPlaying ? (
+              <Pause size={19} fill="currentColor" />
+            ) : (
+              <Play size={19} fill="currentColor" />
+            )}
           </button>
+
           <div className="music-track-info" aria-live="polite">
             <span className="music-track-title">Musique du baptême</span>
+
             <span className="music-status">
               {unavailable
                 ? "Le fichier audio sera bientôt disponible."
                 : isPlaying
                   ? "Lecture en cours"
-                  : "Appuyez pour écouter"}
+                  : autoplayBlocked
+                    ? "Touchez l'écran pour écouter"
+                    : "Préparation de la musique..."}
             </span>
           </div>
+
           <div className="music-wave" aria-hidden="true">
-            {Array.from({ length: 13 }, (_, index) => <span key={index} />)}
+            {Array.from({ length: 13 }, (_, index) => (
+              <span key={index} />
+            ))}
           </div>
+
           <label className="music-volume" aria-label="Volume de la musique">
-            {volume === 0 ? <VolumeX size={18} strokeWidth={1.5} /> : <Volume2 size={18} strokeWidth={1.5} />}
+            {volume === 0 ? (
+              <VolumeX size={18} strokeWidth={1.5} />
+            ) : (
+              <Volume2 size={18} strokeWidth={1.5} />
+            )}
+
             <input
               type="range"
               min="0"
@@ -662,7 +805,11 @@ function LocationSection() {
   const mapUrl = `https://maps.google.com/maps?hl=fr&q=${encodeURIComponent(EVENT_ADDRESS)}&z=15&output=embed`;
 
   return (
-    <section className="location-section section-pad" id="localisation" aria-labelledby="location-title">
+    <section
+      className="location-section section-pad"
+      id="localisation"
+      aria-labelledby="location-title"
+    >
       <div className="section-container">
         <Reveal className="location-heading">
           <p className="eyebrow">LE LIEU DE LA CÉLÉBRATION</p>
@@ -680,22 +827,40 @@ function LocationSection() {
               kind="church"
               className="location-photo"
             />
-            <span className="location-photo-caption">TOURCOING <span>·</span> FRANCE</span>
+            <span className="location-photo-caption">
+              TOURCOING <span>·</span> FRANCE
+            </span>
           </Reveal>
 
           <Reveal className="location-details" delay={0.1}>
-            <MapPin className="location-pin" size={22} strokeWidth={1.4} aria-hidden="true" />
-            <h3>Église Saint-Christophe<br />de Tourcoing</h3>
+            <MapPin
+              className="location-pin"
+              size={22}
+              strokeWidth={1.4}
+              aria-hidden="true"
+            />
+            <h3>
+              Église Saint-Christophe
+              <br />
+              de Tourcoing
+            </h3>
             <p className="location-address">
-              Parvis Saint-Christophe<br />
-              (Place de la République)<br />
+              Parvis Saint-Christophe
+              <br />
+              (Place de la République)
+              <br />
               59200 Tourcoing, France
             </p>
             <div className="location-event">
               <p>DIMANCHE 27 DÉCEMBRE 2026</p>
               <p>Messe de 11 h</p>
             </div>
-            <a className="text-link directions-link" href={directionsUrl} target="_blank" rel="noreferrer">
+            <a
+              className="text-link directions-link"
+              href={directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
               Obtenir l'itinéraire <ArrowUpRight size={17} strokeWidth={1.5} />
             </a>
           </Reveal>
@@ -745,22 +910,43 @@ export default function App() {
             className="cover-content"
             initial={reduceMotion ? false : { opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.9, ease: transitionEase }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.9,
+              ease: transitionEase,
+            }}
           >
-            <span className="cover-overline">VOUS ÊTES CHALEUREUSEMENT INVITÉS</span>
-            <span className="cover-emblem" aria-hidden="true"><i /><span>✦</span><i /></span>
+            <span className="cover-overline">
+              VOUS ÊTES CHALEUREUSEMENT INVITÉS
+            </span>
+            <span className="cover-emblem" aria-hidden="true">
+              <i />
+              <span>✦</span>
+              <i />
+            </span>
             <h1 id="cover-title">Misaël-Marie</h1>
             <p className="cover-subtitle">au jour de son baptême</p>
             <p className="cover-family">La famille Kouamé</p>
-            <button className="button-primary cover-button" type="button" onClick={openInvitation}>
+            <button
+              className="button-primary cover-button"
+              type="button"
+              onClick={openInvitation}
+            >
               Ouvrir mon invitation <ArrowDown size={16} strokeWidth={1.5} />
             </button>
-            <p className="cover-motto">Une lumière, une grâce, une bénédiction.</p>
+            <p className="cover-motto">
+              Une lumière, une grâce, une bénédiction.
+            </p>
           </motion.div>
-          <span className="cover-corner-note">AVEC JOIE &amp; RECONNAISSANCE</span>
+          <span className="cover-corner-note">
+            AVEC JOIE &amp; RECONNAISSANCE
+          </span>
         </section>
 
-        <section id="accueil" className="hero-section" aria-labelledby="hero-title">
+        <section
+          id="accueil"
+          className="hero-section"
+          aria-labelledby="hero-title"
+        >
           <PhotoSurface
             src="/images/misael-marie-1.jpeg"
             alt="Misaël-Marie, photographié par sa famille"
@@ -774,38 +960,86 @@ export default function App() {
             className="hero-content section-container"
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.16, ease: transitionEase }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.9,
+              delay: reduceMotion ? 0 : 0.16,
+              ease: transitionEase,
+            }}
           >
-            <p className="hero-eyebrow">UNE JOURNÉE DE GRÂCE ET DE BÉNÉDICTION</p>
+            <p className="hero-eyebrow">
+              UNE JOURNÉE DE GRÂCE ET DE BÉNÉDICTION
+            </p>
             <p className="hero-family-name">LA FAMILLE KOUAMÉ</p>
-            <p className="hero-invitation">a la joie de vous convier au baptême de leur fils</p>
+            <p className="hero-invitation">
+              a la joie de vous convier au baptême de leur fils
+            </p>
             <h2 id="hero-title">Misaël-Marie</h2>
-            <p className="hero-quote">« Une lumière, une grâce, une bénédiction. »</p>
+            <p className="hero-quote">
+              « Une lumière, une grâce, une bénédiction. »
+            </p>
             <p className="hero-date">DIMANCHE 27 DÉCEMBRE 2026</p>
-            <a className="button-primary hero-button" href="#invitation" onClick={(event) => {
-              event.preventDefault();
-              document.getElementById("invitation")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-            }}>
+            <a
+              className="button-primary hero-button"
+              href="#invitation"
+              onClick={(event) => {
+                event.preventDefault();
+                document
+                  .getElementById("invitation")
+                  ?.scrollIntoView({
+                    behavior: reduceMotion ? "auto" : "smooth",
+                  });
+              }}
+            >
               Découvrir l'invitation <ArrowRight size={16} strokeWidth={1.5} />
             </a>
           </motion.div>
-          <span className="hero-side-note">UNE LUMIÈRE, UNE GRÂCE, UNE BÉNÉDICTION</span>
-          <a className="hero-scroll" href="#invitation" aria-label="Faire défiler vers l'invitation">
-            <span>FAIRE DÉFILER</span><ArrowDown size={14} strokeWidth={1.4} />
+          <span className="hero-side-note">
+            UNE LUMIÈRE, UNE GRÂCE, UNE BÉNÉDICTION
+          </span>
+          <a
+            className="hero-scroll"
+            href="#invitation"
+            aria-label="Faire défiler vers l'invitation"
+          >
+            <span>FAIRE DÉFILER</span>
+            <ArrowDown size={14} strokeWidth={1.4} />
           </a>
         </section>
 
-        <section className="invitation-section section-pad" id="invitation" aria-labelledby="invitation-title">
-          <div className="invitation-ornament invitation-ornament-left" aria-hidden="true"><FloralBranch /></div>
-          <div className="invitation-ornament invitation-ornament-right" aria-hidden="true"><FloralBranch /></div>
+        <section
+          className="invitation-section section-pad"
+          id="invitation"
+          aria-labelledby="invitation-title"
+        >
+          <div
+            className="invitation-ornament invitation-ornament-left"
+            aria-hidden="true"
+          >
+            <FloralBranch />
+          </div>
+          <div
+            className="invitation-ornament invitation-ornament-right"
+            aria-hidden="true"
+          >
+            <FloralBranch />
+          </div>
           <Reveal className="invitation-content">
             <p className="eyebrow">LE BONHEUR DE VOUS INVITER</p>
             <h2 id="invitation-title">Un moment précieux à partager</h2>
-            <span className="fine-rule" aria-hidden="true"><i /><span>✦</span><i /></span>
+            <span className="fine-rule" aria-hidden="true">
+              <i />
+              <span>✦</span>
+              <i />
+            </span>
             <p className="invitation-copy">
-              La famille Kouamé a la joie de vous convier au baptême de leur fils{" "}
-              <strong>Misaël-Marie</strong> le <strong>dimanche 27 décembre 2026</strong>, au cours de la messe de 11 h, en{" "}
-              <strong>l'église Saint-Christophe de Tourcoing</strong>. À l'issue de la célébration, nous aurons le plaisir de vous retrouver autour d'un verre de l'amitié. Nous serions très heureux de partager ce moment avec vous.
+              La famille Kouamé a la joie de vous convier au baptême de leur
+              fils <strong>Misaël-Marie</strong> le{" "}
+              <strong>dimanche 27 décembre 2026</strong>, au cours de la messe
+              de 11 h, en{" "}
+              <strong>l'église Saint-Christophe de Tourcoing</strong>. À l'issue
+              de la célébration, nous aurons le plaisir de vous retrouver autour
+              d'un verre de l'amitié. Nous serions très heureux de partager ce
+              moment avec vous.
             </p>
             <p className="invitation-signature">Avec toute notre affection</p>
             <p className="invitation-family">LA FAMILLE KOUAMÉ</p>
@@ -816,7 +1050,11 @@ export default function App() {
 
         <Gallery onOpen={setActivePhoto} />
 
-        <section className="scripture-section section-pad" id="parole" aria-labelledby="scripture-title">
+        <section
+          className="scripture-section section-pad"
+          id="parole"
+          aria-labelledby="scripture-title"
+        >
           <div className="scripture-halo" aria-hidden="true" />
           <FloralBranch className="scripture-floral scripture-floral-left" />
           <FloralBranch className="scripture-floral scripture-floral-right" />
@@ -824,12 +1062,18 @@ export default function App() {
             <DoveMark />
             <p className="eyebrow">LA PAROLE DE DIEU</p>
             <h2 id="scripture-title" className="scripture-verse">
-              « Ananias, Azarias et Misaël, bénissez le Seigneur : À lui, haute gloire, louange éternelle ! »
+              « Ananias, Azarias et Misaël, bénissez le Seigneur : À lui, haute
+              gloire, louange éternelle ! »
             </h2>
             <p className="scripture-reference">DANIEL 3,88</p>
-            <span className="fine-rule" aria-hidden="true"><i /><span>✦</span><i /></span>
+            <span className="fine-rule" aria-hidden="true">
+              <i />
+              <span>✦</span>
+              <i />
+            </span>
             <p className="scripture-blessing">
-              Que le Seigneur accompagne Misaël-Marie tout au long de sa vie et le comble de sa grâce.
+              Que le Seigneur accompagne Misaël-Marie tout au long de sa vie et
+              le comble de sa grâce.
             </p>
           </Reveal>
         </section>
@@ -838,25 +1082,41 @@ export default function App() {
 
         <LocationSection />
 
-        <section className="together-section section-pad" aria-labelledby="together-title">
+        <section
+          className="together-section section-pad"
+          aria-labelledby="together-title"
+        >
           <FloralBranch className="together-floral" />
           <Reveal className="together-content">
-            <span className="together-mark" aria-hidden="true">✦</span>
+            <span className="together-mark" aria-hidden="true">
+              ✦
+            </span>
             <p className="eyebrow">APRÈS LA CÉLÉBRATION</p>
             <h2 id="together-title">Prolongeons ce moment de joie.</h2>
             <p>
-              À l'issue de la célébration, nous aurons le plaisir de vous retrouver autour d'un verre de l'amitié. Nous serions très heureux de prolonger ce moment de joie et de partage avec vous.
+              À l'issue de la célébration, nous aurons le plaisir de vous
+              retrouver autour d'un verre de l'amitié. Nous serions très heureux
+              de prolonger ce moment de joie et de partage avec vous.
             </p>
           </Reveal>
         </section>
 
-        <section className="finale-section section-pad" aria-labelledby="finale-title">
+        <section
+          className="finale-section section-pad"
+          aria-labelledby="finale-title"
+        >
           <div className="finale-layout section-container">
             <Reveal className="finale-copy">
               <p className="eyebrow">AVEC TOUTE NOTRE AFFECTION</p>
-              <h2 id="finale-title">Un jour de foi,<br />d'amour et de joie.</h2>
+              <h2 id="finale-title">
+                Un jour de foi,
+                <br />
+                d'amour et de joie.
+              </h2>
               <p className="finale-message">
-                Votre présence sera pour nous un précieux cadeau. Nous avons hâte de partager avec vous cette belle journée de foi, d'amour et de joie.
+                Votre présence sera pour nous un précieux cadeau. Nous avons
+                hâte de partager avec vous cette belle journée de foi, d'amour
+                et de joie.
               </p>
               <p className="finale-handwritten">Avec toute notre affection,</p>
               <p className="finale-family">LA FAMILLE KOUAMÉ</p>
@@ -867,7 +1127,9 @@ export default function App() {
                 alt="Misaël-Marie, un tendre souvenir de famille"
                 className="finale-photo"
               />
-              <span className="finale-photo-ornament" aria-hidden="true">✦</span>
+              <span className="finale-photo-ornament" aria-hidden="true">
+                ✦
+              </span>
             </Reveal>
           </div>
         </section>
@@ -895,4 +1157,3 @@ export default function App() {
     </div>
   );
 }
-
