@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
+﻿import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
@@ -29,7 +29,7 @@ const NAV_ITEMS = [
 ];
 
 const PHOTOS = Array.from({ length: 7 }, (_, index) => ({
-  src: `/images/misael-marie-${index + 1}.jpg`,
+  src: `/images/misael-marie-${index + 1}.jpeg`,
   alt: `Misaël-Marie, photographie ${index + 1}`,
 }));
 
@@ -762,7 +762,7 @@ export default function App() {
 
         <section id="accueil" className="hero-section" aria-labelledby="hero-title">
           <PhotoSurface
-            src="/images/misael-marie-1.jpg"
+            src="/images/misael-marie-1.jpeg"
             alt="Misaël-Marie, photographié par sa famille"
             className="hero-photo"
             eager
@@ -863,7 +863,7 @@ export default function App() {
             </Reveal>
             <Reveal className="finale-photo-wrap" delay={0.14}>
               <PhotoSurface
-                src="/images/misael-marie-7.jpg"
+                src="/images/misael-marie-7.jpeg"
                 alt="Misaël-Marie, un tendre souvenir de famille"
                 className="finale-photo"
               />
