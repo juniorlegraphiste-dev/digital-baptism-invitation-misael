@@ -675,7 +675,7 @@ function LocationSection() {
         <div className="location-layout">
           <Reveal className="location-photo-wrap">
             <PhotoSurface
-              src="/images/eglise-saint-christophe.jpg"
+              src="/images/eglise-saint-christophe.jpeg"
               alt="Église Saint-Christophe de Tourcoing"
               kind="church"
               className="location-photo"
@@ -895,3 +895,4 @@ export default function App() {
     </div>
   );
 }
+
