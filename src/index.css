@@ -2473,3 +2473,61 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ========================================
+   HERO — CENTRAGE DU CONTENU
+======================================== */
+
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 1000px);
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-content h2 {
+  text-align: center;
+  width: 100%;
+}
+
+.hero-eyebrow,
+.hero-family-name,
+.hero-invitation,
+.hero-quote,
+.hero-date {
+  text-align: center;
+}
+
+.hero-button {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+  .hero-content {
+    width: 90%;
+    padding: 30px 0;
+  }
+
+  .hero-content h2 {
+    font-size: clamp(3rem, 12vw, 5rem);
+  }
+
+  .hero-quote {
+    max-width: 100%;
+  }
+}
