@@ -2476,33 +2476,40 @@ svg {
 
 
 
+
 /* ========================================
-   HERO — CENTRAGE PARFAIT
+   HERO — CENTRAGE DÉFINITIF
 ======================================== */
 
 .hero-section {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  position: relative;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  width: min(90%, 1000px);
-  margin-inline: auto;
-  padding-top: 104px;
-  padding-bottom: 84px;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
+  width: min(calc(100% - 48px), 900px);
+  max-width: 900px;
+
+  margin: 0 auto;
+  padding: 104px 0 84px;
+
   text-align: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
 }
 
-/* Tous les textes */
 .hero-eyebrow,
 .hero-family-name,
 .hero-invitation,
@@ -2511,45 +2518,67 @@ svg {
   text-align: center;
 }
 
-/* Grand titre */
 .hero-content h2 {
   width: 100%;
   max-width: 100%;
-  margin: 2px 0 0;
+  margin: 5px 0 0;
   text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.08;
 }
 
-/* Date et décoration */
 .hero-date {
   display: flex;
   justify-content: center;
   align-items: center;
-  text-align: center;
   width: 100%;
+  text-align: center;
 }
 
-/* Bouton */
 .hero-button {
   align-self: center;
   margin: 31px auto 0;
 }
 
-/* Version mobile */
+/* Décoration latérale */
+.hero-side-note {
+  position: absolute;
+}
+
+/* ========================================
+   RESPONSIVE MOBILE
+======================================== */
+
 @media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column;
+    justify-content: center;
+    min-height: max(790px, 100svh);
+  }
+
   .hero-content {
-    width: 90%;
-    padding-top: 66px;
-    padding-bottom: 70px;
+    width: calc(100% - 36px);
+    max-width: 520px;
+    padding: 66px 0 70px;
+    margin-inline: auto;
   }
 
   .hero-content h2 {
-    font-size: clamp(3rem, 12vw, 5rem);
-    margin-left: 0;
-    white-space: nowrap;
+    font-size: clamp(2.8rem, 11vw, 4.5rem);
+    letter-spacing: -0.055em;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+
+  .hero-quote {
+    max-width: 100%;
+    font-size: clamp(23px, 6vw, 28px);
   }
 
   .hero-date {
     font-size: 8px;
+    letter-spacing: 0.12em;
   }
 
   .hero-button {
