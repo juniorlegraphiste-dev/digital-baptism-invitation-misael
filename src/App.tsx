@@ -37,7 +37,7 @@ const NAV_ITEMS = [
 ];
 
 const PHOTOS = Array.from({ length: 7 }, (_, index) => ({
-  src: `/images/misael-marie-${index + 1}.jpeg`,
+  src: `/images/misael-marie-${index + 1}.${index === 0 || index === 4 ? "jpg" : "png"}`,
   alt: `Misaël-Marie, photographie ${index + 1}`,
 }));
 
@@ -822,7 +822,7 @@ function LocationSection() {
         <div className="location-layout">
           <Reveal className="location-photo-wrap">
             <PhotoSurface
-              src="/images/eglise-saint-christophe.jpeg"
+              src="/images/eglise-saint-christophe.png"
               alt="Église Saint-Christophe de Tourcoing"
               kind="church"
               className="location-photo"
@@ -948,7 +948,7 @@ export default function App() {
           aria-labelledby="hero-title"
         >
           <PhotoSurface
-            src="/images/misael-marie-1.jpeg"
+            src="/images/misael-marie-1.jpg"
             alt="Misaël-Marie, photographié par sa famille"
             className="hero-photo"
             eager
@@ -1123,7 +1123,7 @@ export default function App() {
             </Reveal>
             <Reveal className="finale-photo-wrap" delay={0.14}>
               <PhotoSurface
-                src="/images/misael-marie-7.jpeg"
+                src="/images/misael-marie-7.png"
                 alt="Misaël-Marie, un tendre souvenir de famille"
                 className="finale-photo"
               />
@@ -1157,3 +1157,4 @@ export default function App() {
     </div>
   );
 }
+
